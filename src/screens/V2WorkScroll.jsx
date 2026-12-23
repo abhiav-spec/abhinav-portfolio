@@ -1,6 +1,6 @@
 import React from 'react';
 import V2Process from './V2Process.jsx';
-import WorkTools from './WorkTools.jsx';
+import V2WorkTools from './V2WorkTools.jsx';
 import './V2WorkScroll.css';
 
 class V2WorkScroll extends React.Component {
@@ -83,7 +83,7 @@ render() {
 const v = this.renderVals() || {};
 return (
 <>
-<section className="hz" ref={v.setRoot} style={{"height": "200vh"}} aria-label="Work">
+<section className="hz hz-cream" ref={v.setRoot} style={{"height": "200vh"}} aria-label="Work">
 <div className="hz-pin">
 <div className="hz-track" style={{"width": "200%", "translate": String(v.tx ?? "")}}>
 <div className="hz-slide" style={{"width": "50.0000%"}} aria-hidden={v.hid1} aria-label="Step by step">
@@ -93,7 +93,7 @@ return (
 </div>
 <div className="hz-slide" style={{"width": "50.0000%"}} aria-hidden={v.hid2} aria-label="Skills map">
 <div className="hz-fit" ref={v.fit2} style={{"scale": String(v.k2 ?? "")}}>
-<WorkTools />
+<V2WorkTools />
 </div>
 </div>
 </div>

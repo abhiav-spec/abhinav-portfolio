@@ -26,3 +26,14 @@ body{margin:0;background:#0B0C0E}
 .hz-skip{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:6px 2px;color:#AEB9C4;font:600 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .hz-skip:hover{color:#fff}
 .hz-skip:focus-visible{outline:2px solid #8CC8FF;outline-offset:2px;border-radius:4px}
+
+/* cream look for this swipe only (the hero swipe keeps its dark styles) */
+.hz.hz-cream{background:#F6F4EF}
+.hz-cream .hz-slide{background:#F6F4EF}
+.hz-cream .hz-dot i{background:rgba(28,27,25,.22)}
+.hz-cream .hz-dot:hover i{background:#6B6862}
+.hz-cream .hz-dot[aria-current="true"] i{background:#1C1B19;box-shadow:none}
+.hz-cream .hz-tip{background:#1C1B19;color:#F6F4EF}
+.hz-cream .hz-label,.hz-cream .hz-skip{color:#6B6862}
+.hz-cream .hz-skip:hover{color:#1C1B19}
+.hz-cream .hz-dot:focus-visible,.hz-cream .hz-skip:focus-visible{outline-color:#1C1B19}

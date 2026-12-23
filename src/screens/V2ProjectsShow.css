@@ -30,3 +30,18 @@ body{margin:0;background:#0B0C0E}
 .pst-card>span{margin-top:14px}.pst-card>span a{margin-top:0!important}.pst-card a{margin-top:14px;align-self:flex-start;color:#8CC8FF;font-weight:600;text-decoration:none}
 .pjs.pjs-flat .pjs-pin{display:none}.pjs.pjs-flat .pjs-static{display:block}
 @media (max-width:1000px){.pjs-pin{display:none}.pjs-static{display:block}.pst-grid{grid-template-columns:1fr}}
+
+
+/* cream around the showcase (the full-screen slides keep their dark shade over the screenshots) */
+body{background:#F6F4EF}
+.pjs{background:#F6F4EF}
+.pjs-tile{box-shadow:0 18px 40px rgba(28,27,25,.18)}
+.pjs-gtitle{color:#1C1B19!important;text-shadow:none!important}
+.pjs-gtitle sup{color:#1C1B19}
+.pjs-static{color:#1C1B19}
+.pst-meta{color:#6B6862;border-bottom-color:rgba(28,27,25,.2)}
+.pst-meta span:first-child{color:#1C1B19}
+.pst-card p{color:#3F3D39}
+.pst-card a{color:#1C1B19}
+.pst-card a:hover{text-decoration:underline;text-underline-offset:4px}
+.pjs-pill a:focus-visible,.pjs-pill button:focus-visible,.pst-card a:focus-visible{outline-color:#1C1B19}

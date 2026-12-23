@@ -1,0 +1,29 @@
+body{margin:0;background:#0B0C0E}
+.wt-stage{position:relative;width:1440px;height:max(900px,100vh);margin:0 auto}
+.orb-wrap{position:absolute;left:960px;top:440px;width:0;height:0}
+.orb-ring{position:absolute;left:0;top:0;translate:-50% -50%;border-radius:50%;border:1px solid rgba(28,27,25,.13)}
+.orb-list{list-style:none;margin:0;padding:0;position:absolute;left:50%;top:50%;width:0;height:0}
+.orb-item{position:absolute;left:0;top:0;width:0;height:0}
+.orb-tile{position:absolute;left:-32px;top:-32px;width:64px;height:64px;box-sizing:border-box;border-radius:18px;display:grid;place-items:center;background:linear-gradient(160deg,#FBF9F5,#FBF9F5);border:1px solid rgba(28,27,25,.18);box-shadow:0 14px 30px rgba(28,27,25,.12),inset 0 1px 0 rgba(255,255,255,.06);outline:none;transition:border-color .2s,box-shadow .2s}
+.orb-tile:hover,.orb-tile:focus-visible{border-color:rgba(28,27,25,.7);box-shadow:0 0 0 4px rgba(28,27,25,.12),0 14px 30px rgba(28,27,25,.12)}
+.orb-name{position:absolute;top:calc(100% + 8px);left:50%;translate:-50% 0;white-space:nowrap;padding:4px 9px;border-radius:7px;background:#1C1B19;color:#F6F4EF;font:600 12px Inter,sans-serif;opacity:0;pointer-events:none;transition:opacity .2s}
+.orb-tile:hover .orb-name,.orb-tile:focus-visible .orb-name{opacity:1}
+.orb-core{position:absolute;left:-66px;top:-66px;width:132px;height:132px;border-radius:34px;display:grid;place-items:center;background:linear-gradient(160deg,#1C1B19,#1C1B19);border:1px solid rgba(28,27,25,.35);box-shadow:0 0 70px rgba(28,27,25,.18),0 20px 40px rgba(28,27,25,.12);animation:orbIn .7s cubic-bezier(.3,1.5,.5,1) both .1s}
+.orb-bars{display:flex;align-items:center;gap:7px;height:62px}
+.orb-bars i{display:block;width:11px;border-radius:6px;background:linear-gradient(180deg,#F6F4EF,#F6F4EF 60%,#CFCBC3);animation:orbBar 1.6s ease-in-out infinite}
+@keyframes orbSpin{to{rotate:360deg}}
+@keyframes orbSpinR{from{rotate:0deg}to{rotate:-360deg}}
+@keyframes orbIn{from{opacity:0;scale:.4}to{opacity:1;scale:1}}
+@keyframes orbBar{0%,100%{scale:1 .55}50%{scale:1 1}}
+@keyframes wtUp{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
+.wt-a{animation:wtUp .7s cubic-bezier(.2,.7,.2,1) both}
+@media (prefers-reduced-motion: reduce){.orb-ring,.orb-tile,.orb-core,.orb-bars i,.wt-a{animation:none!important}}
+@media (max-width:1000px){
+ .wt-stage{width:auto;height:auto;padding:100px 24px 60px}
+ .wt-copy{position:static!important;max-width:520px}
+ .wt-side{display:none!important}
+ .orb-box{position:relative;height:620px;margin-top:20px;overflow:hidden}
+ .orb-wrap{left:50%;top:50%;scale:.76}
+ .wt-foot{position:static!important;margin-top:24px}
+}
+@media (max-width:560px){.orb-box{height:380px}.orb-wrap{scale:.46}.wt-copy h2{font-size:42px!important}}

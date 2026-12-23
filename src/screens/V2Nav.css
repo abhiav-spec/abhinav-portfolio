@@ -43,3 +43,20 @@ body{margin:0;background:#0B0C0E}
 /* Music and Gallery wait until the hero intro has finished (letters, then photo, then buttons) */
 .nv-mu{transition:opacity .5s ease,translate .5s ease,background .2s}
 html:not(.hero-ready) .nv-mu{opacity:0;translate:0 -8px;pointer-events:none}
+
+/* cream nav over the cream sections */
+.nv.nv-light{background:rgba(246,244,239,.9);border-bottom-color:rgba(28,27,25,.1)}
+.nv.nv-light .nv-logo{color:#1C1B19!important}
+.nv.nv-light .nv-links a{color:#3F3D39}
+.nv.nv-light .nv-links a:hover{color:#1C1B19;background:rgba(28,27,25,.06)}
+.nv.nv-light .nv-links a[aria-current="true"]{color:#1C1B19}
+.nv.nv-light .nv-links a[aria-current="true"]::after{background:#1C1B19}
+.nv.nv-light .nv-cv{background:#1C1B19;color:#F6F4EF}
+.nv.nv-light .nv-cv:hover{background:#000}
+.nv.nv-light .nv-menu{color:#1C1B19;border-color:rgba(28,27,25,.3)}
+.nv.nv-light.nv-open .nv-drop{background:rgba(246,244,239,.98);border-color:rgba(28,27,25,.12)}
+.nv.nv-light .nv-drop a,.nv.nv-light .nv-drop-b{color:#1C1B19}
+.nv.nv-light.nv-proj{background:transparent;border-bottom-color:transparent}
+/* "Projects" title reads on both the cream gallery and the dark slides */
+.nv.nv-light .nv-ptitle{color:#1C1B19}
+.nv.nv-light.nv-pdark .nv-ptitle{color:#fff}

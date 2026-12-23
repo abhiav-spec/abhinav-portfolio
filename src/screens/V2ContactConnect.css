@@ -1,0 +1,19 @@
+body{margin:0;background:#0B0C0E}
+.lc{background:#F6F4EF;color:#1C1B19;font-family:Inter,"Helvetica Neue",Arial,sans-serif;padding:72px 24px 88px;text-align:center}
+.lc-mark{display:inline-flex;flex-direction:column;align-items:center;line-height:1;text-decoration:none}
+.lc-h{margin:22px 0 0;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:clamp(44px,5.4vw,68px);letter-spacing:-.02em;line-height:1.05}
+.lc-sub{margin:16px auto 0;max-width:430px;font-size:16px;line-height:1.75;color:#3F3D39}
+.lc-list{list-style:none;margin:56px auto 0;padding:0;max-width:520px;display:flex;flex-direction:column;gap:10px}
+.lc-row{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px;padding:0 24px;border-radius:10px;background:#ECEAE5;color:#1C1B19;text-decoration:none;font-size:17px;transition:background .2s,color .2s,translate .2s}
+.lc-row svg{flex:none}
+.lc-row:hover{background:#1C1B19;color:#F6F4EF}
+.lc-row:focus-visible{outline:2px solid #1C1B19;outline-offset:3px}
+.lc-note{margin:22px 0 0;font-size:13px;color:#6B6862}
+.lc-dot{display:inline-block;width:7px;height:7px;margin-right:8px;border-radius:50%;background:#2F9E62;vertical-align:1px}
+.lc-band{position:relative;background:#050505;color:#F2F2F0;overflow:hidden;padding:56px 0 0}
+.lc-word{display:block;margin:0;padding:0 2vw;font-family:Montserrat,"Arial Black",sans-serif;font-weight:900;font-size:22.5vw;line-height:.78;letter-spacing:-.02em;text-align:center;white-space:nowrap;color:transparent;background-image:radial-gradient(circle,#F2F2F0 0.9px,transparent 1.25px);background-size:3.4px 3.4px;-webkit-background-clip:text;background-clip:text;user-select:none}
+.lc-meta{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 40px 26px;font-size:13px;color:#8F8F8A;border-top:1px solid rgba(242,242,240,.12);margin-top:34px}
+.lc-meta a{color:#F2F2F0;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.lc-meta a:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:640px){.lc{padding:56px 18px 64px}.lc-row{height:56px;padding:0 18px;font-size:16px}.lc-band{padding-top:36px}.lc-meta{flex-direction:column-reverse;align-items:flex-start;padding:18px 18px 22px}}
+@media (prefers-reduced-motion: reduce){.lc-row{transition:none}}

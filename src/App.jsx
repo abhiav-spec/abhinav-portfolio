@@ -3,10 +3,9 @@ import V2Nav from './screens/V2Nav.jsx';
 import V2HeroScroll from './screens/V2HeroScroll.jsx';
 import V2ProjectsShow from './screens/V2ProjectsShow.jsx';
 import V2WorkScroll from './screens/V2WorkScroll.jsx';
-import ExperienceList from './screens/ExperienceList.jsx';
+import V2ExperienceList from './screens/V2ExperienceList.jsx';
 import V2SkillsScroll from './screens/V2SkillsScroll.jsx';
-import V2ContactScroll from './screens/V2ContactScroll.jsx';
-import V2Footer from './screens/V2Footer.jsx';
+import V2ContactConnect from './screens/V2ContactConnect.jsx';
 import MusicOverlay from './MusicOverlay.jsx';
 import V2Gallery from './screens/V2Gallery.jsx';
 
@@ -24,12 +23,11 @@ export default function App() {
         <V2WorkScroll />
       </div>
       {/* 3 · Experience */}
-      <div className="wt-block" id="experience"><ExperienceList /></div>
+      <div className="wt-block" id="experience"><V2ExperienceList /></div>
       {/* 4 · Skills */}
       <div className="wt-block" id="skills"><V2SkillsScroll /></div>
       {/* 5 · Contact */}
-      <div className="wt-block" id="contact"><V2ContactScroll /></div>
-      <V2Footer />
+      <div className="wt-block" id="contact"><V2ContactConnect /></div>
       {/* photo gallery: hidden until the Gallery pill adds html.gal-open */}
       <div className="v2-gal"><V2Gallery /></div>
       <MusicOverlay />

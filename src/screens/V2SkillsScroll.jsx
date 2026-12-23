@@ -1,6 +1,6 @@
 import React from 'react';
-import SkillsSteps from './SkillsSteps.jsx';
 import V2SkillsMap from './V2SkillsMap.jsx';
+import V2SkillsSteps from './V2SkillsSteps.jsx';
 import './V2SkillsScroll.css';
 
 class V2SkillsScroll extends React.Component {
@@ -83,12 +83,12 @@ render() {
 const v = this.renderVals() || {};
 return (
 <>
-<section className="hz" ref={v.setRoot} style={{"height": "200vh"}} aria-label="Skills">
+<section className="hz hz-cream" ref={v.setRoot} style={{"height": "200vh"}} aria-label="Skills">
 <div className="hz-pin">
 <div className="hz-track" style={{"width": "200%", "translate": String(v.tx ?? "")}}>
 <div className="hz-slide" style={{"width": "50.0000%"}} aria-hidden={v.hid1} aria-label="Step by step">
 <div className="hz-fit" ref={v.fit1} style={{"scale": String(v.k1 ?? "")}}>
-<SkillsSteps />
+<V2SkillsSteps />
 </div>
 </div>
 <div className="hz-slide" style={{"width": "50.0000%"}} aria-hidden={v.hid2} aria-label="Skills map">

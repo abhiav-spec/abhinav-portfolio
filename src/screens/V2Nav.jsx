@@ -5,7 +5,7 @@ import './V2Nav.css';
 class V2Nav extends React.Component {
 constructor(props) {
 super(props);
-this.state = { full: true, menu: false, active: '', proj: false };
+this.state = { full: true, menu: false, active: '', proj: false, light: false };
 }
 componentDidMount() {
 // On the first two hero screens only the Music button shows; the full nav appears from Hero 3 on.
@@ -32,8 +32,12 @@ if (el && el.getBoundingClientRect().top <= vh2 * 0.4) active = id;
 // while the Selected Work showcase fills the screen, hide the nav and show a "Projects" title
 const pj = document.getElementById('projects');
 let proj = false;
-if (pj) { const pr = pj.getBoundingClientRect(); proj = pr.top <= 1 && pr.bottom >= vh2 * 0.6; }
-if (full !== this.state.full || active !== this.state.active || proj !== this.state.proj) this.setState({ full, active, proj });
+let pdark = false;
+if (pj) { const pr = pj.getBoundingClientRect(); proj = pr.top <= 1 && pr.bottom >= vh2 * 0.6; pdark = window.innerWidth > 1000 && -pr.top / vh2 > 1.0; }
+// past the dark hero, the sections are cream, so the nav turns cream too
+const hm = document.getElementById('home');
+const light = !!hm && hm.getBoundingClientRect().bottom <= 72;
+if (full !== this.state.full || active !== this.state.active || proj !== this.state.proj || light !== this.state.light || pdark !== this.state.pdark) this.setState({ full, active, proj, light, pdark });
 });
 };
 window.addEventListener('scroll', this.onScroll, { passive: true });
@@ -49,7 +53,7 @@ const menu = this.state.menu;
 const cur = this.state.active;
 return {
 cur,
-navMode: (this.state.full ? '' : 'nv-min') + (menu ? ' nv-open' : '') + (this.state.proj ? ' nv-proj' : ''),
+navMode: (this.state.full ? '' : 'nv-min') + (menu ? ' nv-open' : '') + (this.state.proj ? ' nv-proj' : '') + (this.state.light ? ' nv-light' : '') + (this.state.pdark ? ' nv-pdark' : ''),
 projHidden: this.state.proj ? undefined : 'true',
 openMusic: () => { if (!music.get().playing) music.play(); music.open(); },
 openGallery: () => { document.documentElement.classList.add('gal-open'); window.dispatchEvent(new Event('gallery:open')); },

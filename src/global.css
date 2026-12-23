@@ -1,0 +1,18 @@
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;background:#0B0C0E;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:#0B0C0E;color:#F1F5F8;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:none}
+::selection{background:#8CC8FF;color:#0B0C0E}
+.wt-block{position:relative}
+/* music player overlay */
+.mo{position:fixed;inset:0;z-index:1000;overflow-y:auto;background:#0B0C0E;opacity:0;translate:0 40px;transition:opacity .45s ease,translate .5s cubic-bezier(.2,.7,.2,1)}
+.mo.mo-in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion: reduce){.mo{transition:none;translate:none}}
+.v2-navwrap{position:sticky;top:0;z-index:100;height:72px}
+.wt-block{scroll-margin-top:72px}
+.v2-gal{display:none;position:fixed;inset:0;z-index:1000;overflow-y:auto;background:#000}
+html.gal-open .v2-gal{display:block;animation:v2galIn .45s cubic-bezier(.2,.7,.2,1)}
+html.gal-open body{overflow:hidden}
+@keyframes v2galIn{from{opacity:0;translate:0 30px}}
+@media (prefers-reduced-motion: reduce){html.gal-open .v2-gal{animation:none}}

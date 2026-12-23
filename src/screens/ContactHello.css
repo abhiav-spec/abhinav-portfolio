@@ -1,0 +1,29 @@
+
+body{margin:0;background:#0B0C0E}
+.ct-stage{position:relative;width:1440px;height:max(900px,100vh);margin:0 auto}
+.ct-swing{position:absolute;right:250px;top:-6px;width:340px;transform-origin:172px 0;animation:ctSwing 5.5s ease-in-out infinite}
+.ct-phone{display:block}
+.ct-dot{width:8px;height:8px;border-radius:50%;background:#5BE3A0;box-shadow:0 0 10px #5BE3A0;animation:ctBlink 1.6s ease-in-out infinite}
+.ct-next{display:inline-flex;align-items:center;gap:18px;font-size:17px;color:#C9D3DD;text-decoration:none}
+.ct-next svg{transition:translate .3s}
+.ct-next:hover{color:#8CC8FF}.ct-next:hover svg{translate:8px 0}
+.kf-foot a:hover{color:#8CC8FF!important}
+@keyframes ctSwing{0%,100%{rotate:-2.2deg}50%{rotate:2.2deg}}
+@keyframes ctBlink{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes ctUp{from{opacity:0;translate:0 24px}to{opacity:1;translate:0 0}}
+@keyframes ctDrop{from{translate:0 -260px}to{translate:0 0}}
+.ct-a{animation:ctUp .8s cubic-bezier(.2,.7,.2,1) both}
+.ct-drop{animation:ctDrop 1.1s cubic-bezier(.3,1.35,.5,1) both .2s}
+@media (prefers-reduced-motion: reduce){.ct-swing,.ct-dot,.ct-a,.ct-drop{animation:none!important}.ct-next svg{transition:none}}
+@media (max-width:1000px){
+ .ct-stage{width:auto;height:auto;min-height:900px;padding:120px 24px 140px}
+ .ct-bar{left:20px!important;right:20px!important;top:24px!important}
+ .ct-dropwrap{position:absolute;right:-90px;top:0;width:340px;height:800px;scale:.5;transform-origin:top right;opacity:.6}
+ .ct-swing{right:0}
+ .ct-copy{position:relative!important;left:auto!important;top:auto!important;margin-top:380px}
+ .ct-copy .ct-h1{font-size:110px!important}
+ .ct-copy .ct-h2{font-size:36px!important}
+ .ct-side{display:none!important}
+ .ct-next{position:relative!important;left:auto!important;bottom:auto!important;margin-top:56px}
+ .kf-foot{left:20px!important;right:20px!important;bottom:24px!important;font-size:12px!important;gap:12px;flex-wrap:wrap}
+}

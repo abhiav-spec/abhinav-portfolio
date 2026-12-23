@@ -1,0 +1,41 @@
+body{margin:0;background:#0B0C0E}
+.nv{position:relative;z-index:50;height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:0 40px;background:rgba(11,12,14,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(140,200,255,.12);font-family:Inter,system-ui,sans-serif}
+.nv-name{display:flex;flex-direction:column;gap:2px;text-decoration:none;color:#F1F5F8}
+.nv-name b{font-family:Montserrat,sans-serif;font-weight:800;font-size:15px;letter-spacing:.04em}
+.nv-name span{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#8CC8FF}
+.nv-links{display:flex;gap:6px}
+.nv-links a{position:relative;padding:10px 14px;border-radius:8px;font-family:Montserrat,sans-serif;font-weight:600;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#C9D3DD;text-decoration:none;transition:color .2s,background .2s}
+.nv-links a:hover{color:#fff;background:rgba(140,200,255,.08)}
+.nv-links a[aria-current="true"]{color:#fff}
+.nv-links a[aria-current="true"]::after{content:"";position:absolute;left:14px;right:14px;bottom:4px;height:2px;border-radius:1px;background:#8CC8FF}
+.nv-right{display:flex;align-items:center;gap:10px}
+.nv-mu{display:inline-flex;align-items:center;gap:9px;height:40px;padding:0 14px 0 5px;border-radius:20px;border:1.5px solid rgba(255,255,255,.85);background:transparent;color:#fff;font:600 11px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.nv-mu:hover{background:rgba(255,255,255,.1)}
+.nv-mu i{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#fff;color:#0B0C0E}
+.nv-cv{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:20px;background:#8CC8FF;color:#0B0C0E;font:700 12px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .2s}
+.nv-cv:hover{background:#B5DCFF}
+.nv-menu{display:none;width:40px;height:40px;border:1px solid rgba(255,255,255,.3);border-radius:10px;background:none;color:#fff;place-items:center;cursor:pointer}
+.nv a:focus-visible,.nv button:focus-visible{outline:2px solid #8CC8FF;outline-offset:2px}
+@media (max-width:1000px){.nv{padding:0 14px;gap:10px}.nv-logo > span:last-child{white-space:nowrap;letter-spacing:.2em!important;font-size:9px!important}.nv-cv{padding:0 14px}.nv-links{display:none}.nv-mu span{display:none}.nv-mu{padding:0 5px}.nv-menu{display:grid}}
+.nv,.nv-logo,.nv-links,.nv-cv,.nv-menu{transition:background .5s ease,border-color .5s ease,opacity .45s ease,translate .45s ease,visibility .45s}
+.nv.nv-min{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nv.nv-min .nv-logo,.nv.nv-min .nv-links,.nv.nv-min .nv-cv,.nv.nv-min .nv-menu{opacity:0;translate:0 -10px;visibility:hidden;pointer-events:none}
+.nv.nv-min .nv-cv,.nv.nv-min .nv-menu{display:none}
+/* Music and Gallery only on the first two hero screens */
+.nv:not(.nv-min) .nv-mu{display:none}
+@media (prefers-reduced-motion: reduce){.nv,.nv-logo,.nv-links,.nv-cv,.nv-menu{transition:none}}
+.nv-drop{display:none}
+@media (max-width:1000px){.nv.nv-open .nv-drop{display:flex;flex-direction:column;position:absolute;left:12px;right:12px;top:calc(100% + 8px);padding:8px;border-radius:14px;background:rgba(11,12,14,.96);border:1px solid rgba(140,200,255,.16);box-shadow:0 20px 40px rgba(0,0,0,.5)}
+.nv-drop a,.nv-drop-b{border:0;background:none;text-align:left;cursor:pointer;padding:14px 16px;border-radius:10px;font:600 13px Montserrat,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#E9EEF3;text-decoration:none}
+.nv-drop a:hover,.nv-drop a:focus-visible,.nv-drop-b:hover,.nv-drop-b:focus-visible{background:rgba(140,200,255,.1);outline:none}}
+
+/* links sit on the right, next to Resume */
+.nv-links{margin-left:auto}
+.nv-links a[aria-current="true"]::after{transition:opacity .2s}
+
+/* Projects mode: only a "Projects" title while the showcase is on screen */
+.nv-ptitle{position:absolute;left:40px;top:50%;translate:0 -50%;font:800 22px Montserrat,sans-serif;letter-spacing:-.01em;color:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility .45s}
+.nv.nv-proj{background:transparent;border-bottom-color:transparent;backdrop-filter:none;-webkit-backdrop-filter:none}
+.nv.nv-proj .nv-ptitle{opacity:1;visibility:visible}
+.nv.nv-proj .nv-logo,.nv.nv-proj .nv-links,.nv.nv-proj .nv-right{opacity:0;visibility:hidden;pointer-events:none}
+@media (max-width:1000px){.nv-ptitle{left:14px;font-size:18px}}

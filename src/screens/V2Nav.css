@@ -39,3 +39,7 @@ body{margin:0;background:#0B0C0E}
 .nv.nv-proj .nv-ptitle{opacity:1;visibility:visible}
 .nv.nv-proj .nv-logo,.nv.nv-proj .nv-links,.nv.nv-proj .nv-right{opacity:0;visibility:hidden;pointer-events:none}
 @media (max-width:1000px){.nv-ptitle{left:14px;font-size:18px}}
+
+/* Music and Gallery wait until the hero intro has finished (letters, then photo, then buttons) */
+.nv-mu{transition:opacity .5s ease,translate .5s ease,background .2s}
+html:not(.hero-ready) .nv-mu{opacity:0;translate:0 -8px;pointer-events:none}

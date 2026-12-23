@@ -6,9 +6,12 @@ constructor(props) {
 super(props);
 this.final = ['A', 'B', 'H', 'I', 'N', 'A', 'V'];
 const reduce = typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-this.state = { chars: this.final.slice(), locked: [true, true, true, true, true, true, true], flash: -1, photo: !!reduce, music: false, skipped: !!reduce };
+this.state = { chars: this.final.slice(), locked: [true, true, true, true, true, true, true], flash: -1, photo: !!reduce, music: false, skipped: !!reduce, img: false };
+this.onImg = () => this.setState({ img: true });
+this.setImg = (el) => { if (el && el.complete && el.naturalWidth) this.setState({ img: true }); };
 }
 componentDidMount() {
+this.imgSafety = setTimeout(() => this.setState({ img: true }), 5000);
 this.rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 if (this.rm && this.rm.matches) { this.setState({ photo: true }); return; }
 this.onRM = (e) => { if (e.matches) this.stop(); };
@@ -93,6 +96,7 @@ setTimeout(() => { try { st.ctx.close(); } catch (e) {} }, 1200);
 this.mu = null;
 }
 componentWillUnmount() {
+clearTimeout(this.imgSafety); clearTimeout(this.readyT);
 this.musicStop();
 cancelAnimationFrame(this.raf); clearTimeout(this.safety);
 if (this.rm && this.rm.removeEventListener) this.rm.removeEventListener('change', this.onRM);
@@ -101,8 +105,14 @@ renderVals() {
 const { chars, locked, flash, photo } = this.state;
 const v = {};
 chars.forEach((c, i) => { v['c' + i] = c; });
-v.photoOp = photo ? 1 : 0;
-v.photoY = photo ? '0px' : '60px';
+// order: letters first, then the photo (once it has loaded), then the buttons and the top pills
+const show = photo && this.state.img;
+v.photoOp = show ? 1 : 0;
+v.photoY = show ? '0px' : '60px';
+v.ctaOp = show ? 1 : 0;
+v.onImg = this.onImg;
+v.setImg = this.setImg;
+if (show && !this.readyT) this.readyT = setTimeout(() => document.documentElement.classList.add('hero-ready'), 700);
 v.skip = () => { this.setState({ skipped: true }); this.stop(); };
 v.skipShow = this.state.photo ? 'none' : 'inline-flex';
 v.skipClass = this.state.skipped && !this.state.photo ? 'tc-skipped' : (this.state.skipped ? 'tc-skipped' : '');
@@ -135,14 +145,14 @@ return (
 </section>
 
 
-<img className="tc-photo" src="/images/abhinav-summit.webp" alt="Abhinav Kumar" style={{"opacity": String(v.photoOp ?? ""), "translate": `0 ${v.photoY}`, "transition": "opacity 0.7s ease, translate 0.9s cubic-bezier(.2,.7,.2,1)", "position": "absolute", "zIndex": "3", "left": "200px", "bottom": "0", "height": "1290px", "width": "auto", "maxWidth": "none", "display": "block", "filter": "drop-shadow(0 24px 50px rgba(0, 0, 0, 0.6))", "WebkitMaskImage": "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)", "maskImage": "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)"}} />
+<img className="tc-photo" ref={v.setImg} onLoad={v.onImg} src="/images/abhinav-summit.webp" alt="Abhinav Kumar" style={{"opacity": String(v.photoOp ?? ""), "translate": `0 ${v.photoY}`, "transition": "opacity 0.7s ease, translate 0.9s cubic-bezier(.2,.7,.2,1)", "position": "absolute", "zIndex": "3", "left": "200px", "bottom": "0", "height": "1290px", "width": "auto", "maxWidth": "none", "display": "block", "filter": "drop-shadow(0 24px 50px rgba(0, 0, 0, 0.6))", "WebkitMaskImage": "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)", "maskImage": "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)"}} />
 
 <div className="kf-foot" style={{"position": "absolute", "zIndex": "5", "left": "90px", "right": "90px", "bottom": "40px", "display": "flex", "justifyContent": "space-between", "alignItems": "center", "paddingTop": "18px", "borderTop": "1px solid rgba(140, 200, 255, 0.14)", "fontFamily": "Inter, system-ui, sans-serif", "fontSize": "14px", "color": "#7F8B97"}}>
 <span>Abhinav Kumar</span>
 <a href="mailto:kumarabhinav6649@gmail.com" style={{"color": "#9AA6B2", "textDecoration": "none"}}>↗ kumarabhinav6649@gmail.com</a>
 </div>
 
-<div className="h1-cta" style={{"position": "absolute", "zIndex": "5", "left": "50%", "bottom": "120px", "translate": "-50% 0", "display": "flex", "gap": "14px", "opacity": String(v.photoOp ?? ""), "transition": "opacity 0.6s ease 0.2s"}}>
+<div className="h1-cta" style={{"position": "absolute", "zIndex": "5", "left": "50%", "bottom": "120px", "translate": "-50% 0", "display": "flex", "gap": "14px", "opacity": String(v.ctaOp ?? ""), "pointerEvents": v.ctaOp ? "auto" : "none", "transition": "opacity 0.6s ease 0.75s"}}>
 <a className="h1-btn h1-pri" href="#projects">View projects<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
 <a className="h1-btn h1-sec" href="/Abhinav_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
 </div>

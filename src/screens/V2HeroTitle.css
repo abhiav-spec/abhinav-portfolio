@@ -12,7 +12,7 @@ a{color:#F2F5F7}a:hover{color:#BFE3F5}
 @keyframes slShake{0%,100%{translate:0 0}20%{translate:-6px 4px}40%{translate:5px -3px}60%{translate:-3px 2px}80%{translate:2px -1px}}
 .cb-dark{animation:swDark 1.3s linear both}
 .cb-beam{animation:swBeam 1.3s linear both}
-.tc-line > span{animation:slDrop .55s cubic-bezier(.5,0,.75,0) both}
+.tc-line > span{animation:slDrop .8s cubic-bezier(.5,0,.75,0) both}
 .cb-shake{animation:slShake .3s linear 1.85s both}
 @media (prefers-reduced-motion: reduce){.cb-dark,.cb-beam,.tc-line > span,.cb-shake{animation:none!important}}
 @media (max-width:700px){.tc-frame{height:760px!important}.tc-words{top:120px!important}}
@@ -40,4 +40,4 @@ a{color:#F2F5F7}a:hover{color:#BFE3F5}
 @media (prefers-reduced-motion: reduce){.mu-on .mu-bars i{animation:none;scale:1 .7}}
 @media (max-width:700px){.mu-btn{top:16px;right:16px;padding:0 6px}.mu-txt{display:none}}
 .tc-l2 .tc-a2{margin-left:.36em}
-.tc-words{clip-path:inset(50%)!important;opacity:0!important}
+.tc-words{transition:opacity .9s ease}.tc-words.tc-gone{opacity:0}

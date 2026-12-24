@@ -11,6 +11,16 @@ this.onImg = () => this.setState({ img: true });
 this.setImg = (el) => { if (el && el.complete && el.naturalWidth) this.setState({ img: true }); };
 }
 componentDidMount() {
+// the frame is scaled down to fit the window; widen the photo layers so they still fill the full screen width
+this.setFrame = this.setFrame || ((el) => { this.frameEl = el; });
+this.measureBg = () => {
+const f = this.frameEl; if (!f || !f.offsetWidth) return;
+const k = f.getBoundingClientRect().width / f.offsetWidth || 1;
+const bgW = Math.ceil((window.innerWidth || f.offsetWidth) / k);
+if (bgW !== this.state.bgW) this.setState({ bgW });
+};
+window.addEventListener('resize', this.measureBg);
+this.measureBg(); this.bgT1 = setTimeout(this.measureBg, 700); this.bgT2 = setTimeout(this.measureBg, 2100);
 this.imgSafety = setTimeout(() => this.setState({ img: true }), 5000);
 this.rm = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
 if (this.rm && this.rm.matches) { this.setState({ photo: true }); return; }
@@ -96,6 +106,7 @@ setTimeout(() => { try { st.ctx.close(); } catch (e) {} }, 1200);
 this.mu = null;
 }
 componentWillUnmount() {
+window.removeEventListener('resize', this.measureBg); clearTimeout(this.bgT1); clearTimeout(this.bgT2);
 clearTimeout(this.imgSafety); clearTimeout(this.readyT);
 this.musicStop();
 cancelAnimationFrame(this.raf); clearTimeout(this.safety);
@@ -104,6 +115,9 @@ if (this.rm && this.rm.removeEventListener) this.rm.removeEventListener('change'
 renderVals() {
 const { chars, locked, flash, photo } = this.state;
 const v = {};
+if (!this.setFrame) this.setFrame = (el) => { this.frameEl = el; };
+v.setFrame = this.setFrame;
+v.bgW = this.state.bgW;
 chars.forEach((c, i) => { v['c' + i] = c; });
 // order: letters first, then the photo (once it has loaded), then the buttons and the top pills
 const show = photo && this.state.img;
@@ -129,23 +143,25 @@ render() {
 const v = this.renderVals() || {};
 return (
 <>
-<div className={`tc-frame cb-shake ${v.skipClass}`} style={{"position": "relative", "overflow": "hidden", "height": "1300px", "background": "radial-gradient(ellipse 50% 60% at 45% 30%, #1E3550 0%, #121C28 45%, #0B0C0E 80%)", "color": "#E9EEF3", "fontFamily": "Inter, system-ui, sans-serif"}}>
+<div ref={v.setFrame} className={`tc-frame cb-shake ${v.skipClass}`} style={{"position": "relative", "overflowX": "visible", "overflowY": "clip", "height": "1300px", "background": "radial-gradient(ellipse 50% 60% at 45% 30%, #1E3550 0%, #121C28 45%, #0B0C0E 80%)", "color": "#E9EEF3", "fontFamily": "Inter, system-ui, sans-serif"}}>
 
 <svg aria-hidden="true" width="100%" height="100%" style={{"position": "absolute", "inset": "0", "zIndex": "0", "pointerEvents": "none", "opacity": "0.12", "mixBlendMode": "overlay"}}><filter id="tcgrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#tcgrain)" /></svg>
 <div aria-hidden="true" style={{"position": "absolute", "inset": "0", "zIndex": "0", "pointerEvents": "none", "background": "radial-gradient(ellipse 120% 70% at 50% 120%, rgba(11, 12, 14, 0.75) 0%, rgba(11, 12, 14, 0) 60%)"}}></div>
-<div className="cb-beam" aria-hidden="true" style={{"position": "absolute", "left": "40%", "top": "-80px", "width": "1100px", "height": "1200px", "transform": "translateX(-50%)", "zIndex": "0", "pointerEvents": "none", "filter": "blur(36px)"}}><div style={{"position": "absolute", "inset": "0", "clipPath": "polygon(42% 0, 58% 0, 90% 100%, 10% 100%)", "background": "linear-gradient(180deg, rgba(170, 222, 255, 0.6) 0%, rgba(110, 175, 235, 0.24) 25%, rgba(70, 120, 180, 0.08) 60%, rgba(40, 70, 110, 0) 100%)"}}></div></div>
+<img className="tc-bg" src="/images/summit-bg.jpg" alt="" aria-hidden="true" fetchPriority="high" style={{"position": "absolute", "top": "0", "bottom": "0", "left": "50%", "translate": "-50% 0", "width": v.bgW ? v.bgW + "px" : "100%", "height": "100%", "zIndex": "0", "objectFit": "cover", "objectPosition": "50% 34%", "opacity": String(v.photoOp ?? ""), "transition": "opacity 1s ease"}} />
+<div aria-hidden="true" style={{"position": "absolute", "top": "0", "bottom": "0", "left": "50%", "translate": "-50% 0", "width": v.bgW ? v.bgW + "px" : "100%", "height": "100%", "zIndex": "0", "pointerEvents": "none", "background": "linear-gradient(180deg, rgba(11,12,14,.35) 0%, rgba(11,12,14,0) 30%, rgba(11,12,14,0) 62%, rgba(11,12,14,.7) 100%)", "opacity": String(v.photoOp ?? ""), "transition": "opacity 1s ease"}}></div>
+<div className="cb-beam" aria-hidden="true" style={{"display": "none", "position": "absolute", "left": "40%", "top": "-80px", "width": "1100px", "height": "1200px", "transform": "translateX(-50%)", "zIndex": "0", "pointerEvents": "none", "filter": "blur(36px)"}}><div style={{"position": "absolute", "inset": "0", "clipPath": "polygon(42% 0, 58% 0, 90% 100%, 10% 100%)", "background": "linear-gradient(180deg, rgba(170, 222, 255, 0.6) 0%, rgba(110, 175, 235, 0.24) 25%, rgba(70, 120, 180, 0.08) 60%, rgba(40, 70, 110, 0) 100%)"}}></div></div>
 
 
 
-<section id="top" className="tc-words" style={{"position": "absolute", "zIndex": "1", "left": "0", "right": "0", "top": "110px", "overflow": "hidden", "pointerEvents": "none"}}>
+<section id="hero-name" className="tc-words" style={{"position": "absolute", "zIndex": "1", "left": "0", "right": "0", "top": "110px", "overflow": "hidden", "pointerEvents": "none"}}>
 <h1 style={{"margin": "0"}} aria-label="Abhinav">
 <span className="tc-line tc-l1" aria-hidden="true"><span style={{"animationDelay": "0.7s"}}>{v.c0}</span><span style={{"animationDelay": "0.82s"}}>{v.c1}</span><span style={{"animationDelay": "0.94s"}}>{v.c2}</span><span style={{"animationDelay": "1.06s"}}>{v.c3}</span></span>
-<span className="tc-line tc-l2" aria-hidden="true"><span className="tc-n" style={{"animationDelay": "1.2s"}}>{v.c4}</span><span className="tc-av" style={{"animationDelay": "1.32s"}}>{v.c5}{v.c6}</span></span>
+<span className="tc-line tc-l2" aria-hidden="true"><span className="tc-n" style={{"animationDelay": "1.2s"}}>{v.c4}</span><span className="tc-a2" style={{"animationDelay": "1.26s"}}>{v.c5}</span><span className="tc-av" style={{"animationDelay": "1.32s"}}>{v.c6}</span></span>
 </h1>
 </section>
 
 
-<img className="tc-photo" ref={v.setImg} onLoad={v.onImg} src="/images/abhinav-summit.webp" alt="Abhinav Kumar" style={{"opacity": String(v.photoOp ?? ""), "translate": `0 ${v.photoY}`, "transition": "opacity 0.7s ease, translate 0.9s cubic-bezier(.2,.7,.2,1)", "position": "absolute", "zIndex": "3", "left": "200px", "bottom": "0", "height": "1290px", "width": "auto", "maxWidth": "none", "display": "block", "filter": "drop-shadow(0 24px 50px rgba(0, 0, 0, 0.6))", "WebkitMaskImage": "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)", "maskImage": "linear-gradient(180deg, #000 0%, #000 82%, transparent 100%)"}} />
+<img className="tc-photo tc-cut" ref={v.setImg} onLoad={v.onImg} src="/images/summit-cut.webp" alt="Abhinav Kumar standing on a rock above the mountains" style={{"opacity": String(v.photoOp ?? ""), "transition": "opacity 1s ease", "zIndex": "3", "position": "absolute", "top": "0", "bottom": "0", "left": "50%", "translate": "-50% 0", "width": v.bgW ? v.bgW + "px" : "100%", "height": "100%", "maxWidth": "none", "objectFit": "cover", "objectPosition": "50% 34%", "display": "block", "pointerEvents": "none"}} />
 
 <div className="kf-foot" style={{"position": "absolute", "zIndex": "5", "left": "90px", "right": "90px", "bottom": "40px", "display": "flex", "justifyContent": "space-between", "alignItems": "center", "paddingTop": "18px", "borderTop": "1px solid rgba(140, 200, 255, 0.14)", "fontFamily": "Inter, system-ui, sans-serif", "fontSize": "14px", "color": "#7F8B97"}}>
 <span>Abhinav Kumar</span>

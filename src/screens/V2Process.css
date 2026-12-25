@@ -6,11 +6,14 @@ body{margin:0;background:#0B0C0E}
 .mp-t{position:relative;margin:8px 0 0;font-family:Montserrat,sans-serif;font-weight:700;font-size:26px;color:#1C1B19}
 .mp-d{position:relative;margin:10px 0 0;font-size:14.5px;line-height:1.6;color:#3F3D39}
 .mp-node{position:absolute;z-index:2;width:74px;height:74px;translate:-50% -50%;animation:mpPop .5s cubic-bezier(.3,1.5,.5,1) both}
-@keyframes mpDraw{from{stroke-dashoffset:1800}to{stroke-dashoffset:0}}
+@keyframes mpDraw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes mpPop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
 @keyframes mpUp{from{opacity:0;translate:0 22px}to{opacity:1;translate:0 0}}
-.mp-path{stroke-dasharray:1800;animation:mpDraw 1.8s cubic-bezier(.4,.1,.2,1) both .2s}
+.mp-path{stroke-dasharray:1;animation:mpDraw 3.2s linear both .3s}
 .mp-a{animation:mpUp .7s cubic-bezier(.2,.7,.2,1) both}
+/* wait until the screen is in view, then play in order */
+.mp-path,.mp-node,.mp-a{animation-play-state:paused}
+.mp-in .mp-path,.mp-in .mp-node,.mp-in .mp-a{animation-play-state:running}
 @media (prefers-reduced-motion: reduce){.mp-path,.mp-node,.mp-a{animation:none!important}}
 @media (max-width:1000px){.mp-stage{width:auto;height:auto;padding:100px 24px 130px}.mp-wave,.mp-node{display:none}.mp-head{position:static!important;margin-bottom:48px}.mp-head h2{font-size:42px!important}.mp-step{position:relative!important;left:auto!important;top:auto!important;width:auto;margin:0 0 44px;padding-left:20px;border-left:2px solid rgba(28,27,25,.35)}.mp-ghost{font-size:100px;top:-20px}}
 

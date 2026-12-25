@@ -17,7 +17,7 @@ this.measureBg = () => {
 const f = this.frameEl; if (!f || !f.offsetWidth) return;
 const k = f.getBoundingClientRect().width / f.offsetWidth || 1;
 const bgW = Math.ceil((window.innerWidth || f.offsetWidth) / k);
-if (bgW !== this.state.bgW) this.setState({ bgW });
+if (bgW !== this.state.bgW || f.offsetWidth !== this.state.fw) this.setState({ bgW, fw: f.offsetWidth });
 };
 window.addEventListener('resize', this.measureBg);
 this.measureBg(); this.bgT1 = setTimeout(this.measureBg, 700); this.bgT2 = setTimeout(this.measureBg, 2100);
@@ -118,14 +118,16 @@ const v = {};
 if (!this.setFrame) this.setFrame = (el) => { this.frameEl = el; };
 v.setFrame = this.setFrame;
 v.bgW = this.state.bgW;
+v.fw = this.state.fw;
 chars.forEach((c, i) => { v['c' + i] = c; });
 // order: letters first, then the photo (once it has loaded), then the buttons and the top pills
 const show = photo && this.state.img;
-v.photoOp = show ? 1 : 0;
+v.photoOp = this.state.img ? 1 : 0;
 v.photoY = show ? '0px' : '60px';
 v.ctaOp = show ? 1 : 0;
 // the name plays alone first, then fades away before the photo screen comes in
-v.wordsCls = show ? 'tc-gone' : '';
+v.wordsCls = '';
+v.tearCls = show ? 'tc-open' : '';
 v.onImg = this.onImg;
 v.setImg = this.setImg;
 if (show && !this.readyT) this.readyT = setTimeout(() => document.documentElement.classList.add('hero-ready'), 2400);
@@ -149,28 +151,42 @@ return (
 
 <svg aria-hidden="true" width="100%" height="100%" style={{"position": "absolute", "inset": "0", "zIndex": "0", "pointerEvents": "none", "opacity": "0.12", "mixBlendMode": "overlay"}}><filter id="tcgrain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" /><feColorMatrix type="saturate" values="0" /></filter><rect width="100%" height="100%" filter="url(#tcgrain)" /></svg>
 <div aria-hidden="true" style={{"position": "absolute", "inset": "0", "zIndex": "0", "pointerEvents": "none", "background": "radial-gradient(ellipse 120% 70% at 50% 120%, rgba(11, 12, 14, 0.75) 0%, rgba(11, 12, 14, 0) 60%)"}}></div>
-<img className="tc-bg" src="/images/summit-bg.jpg" alt="" aria-hidden="true" fetchPriority="high" style={{"position": "absolute", "top": "0", "bottom": "0", "left": "50%", "translate": "-50% 0", "width": v.bgW ? v.bgW + "px" : "100%", "height": "100%", "zIndex": "0", "objectFit": "cover", "objectPosition": "50% 34%", "opacity": String(v.photoOp ?? ""), "transition": "opacity 1.4s ease .9s"}} />
-<div aria-hidden="true" style={{"position": "absolute", "top": "0", "bottom": "0", "left": "50%", "translate": "-50% 0", "width": v.bgW ? v.bgW + "px" : "100%", "height": "100%", "zIndex": "0", "pointerEvents": "none", "background": "linear-gradient(180deg, rgba(11,12,14,.35) 0%, rgba(11,12,14,0) 30%, rgba(11,12,14,0) 62%, rgba(11,12,14,.7) 100%)", "opacity": String(v.photoOp ?? ""), "transition": "opacity 1.4s ease .9s"}}></div>
+<img className="tc-bg" src="/images/summit-bg.jpg" alt="" aria-hidden="true" fetchPriority="high" style={{"position": "absolute", "top": "0", "bottom": "0", "left": "50%", "translate": "-50% 0", "width": v.bgW ? v.bgW + "px" : "100%", "height": "100%", "zIndex": "0", "objectFit": "cover", "objectPosition": "50% 34%", "opacity": String(v.photoOp ?? ""), "transition": "opacity .6s ease"}} />
+<div aria-hidden="true" style={{"position": "absolute", "top": "0", "bottom": "0", "left": "50%", "translate": "-50% 0", "width": v.bgW ? v.bgW + "px" : "100%", "height": "100%", "zIndex": "0", "pointerEvents": "none", "background": "linear-gradient(180deg, rgba(11,12,14,.35) 0%, rgba(11,12,14,0) 30%, rgba(11,12,14,0) 62%, rgba(11,12,14,.7) 100%)", "opacity": String(v.photoOp ?? ""), "transition": "opacity .6s ease"}}></div>
 <div className="cb-beam" aria-hidden="true" style={{"display": "none", "position": "absolute", "left": "40%", "top": "-80px", "width": "1100px", "height": "1200px", "transform": "translateX(-50%)", "zIndex": "0", "pointerEvents": "none", "filter": "blur(36px)"}}><div style={{"position": "absolute", "inset": "0", "clipPath": "polygon(42% 0, 58% 0, 90% 100%, 10% 100%)", "background": "linear-gradient(180deg, rgba(170, 222, 255, 0.6) 0%, rgba(110, 175, 235, 0.24) 25%, rgba(70, 120, 180, 0.08) 60%, rgba(40, 70, 110, 0) 100%)"}}></div></div>
 
 
 
-<section id="hero-name" className={"tc-words " + v.wordsCls} style={{"position": "absolute", "zIndex": "1", "left": "0", "right": "0", "top": "110px", "overflow": "hidden", "pointerEvents": "none"}}>
+{/* intro: the name on a dark sheet that tears down the middle and opens onto the photo screen */}
+<div className={"tc-tear " + v.tearCls} style={{"position": "absolute", "top": "0", "bottom": "0", "left": "50%", "translate": "-50% 0", "width": v.bgW ? v.bgW + "px" : "100%", "zIndex": "4", "overflow": "hidden", "pointerEvents": "none"}}>
+<div className="tc-half tc-hl"><div style={{"position": "absolute", "inset": "0", "background": "radial-gradient(ellipse 50% 60% at 45% 30%, #1E3550 0%, #121C28 45%, #0B0C0E 80%)", "clipPath": "polygon(0% 0%, 46.87% 0.0%, 52.97% 3.03%, 48.23% 5.78%, 49.17% 9.56%, 45.04% 13.84%, 49.25% 17.86%, 47.52% 20.67%, 49.59% 26.07%, 48.82% 29.35%, 52.49% 35.16%, 51.05% 39.05%, 54.29% 41.72%, 45.72% 45.23%, 50.77% 48.14%, 45.96% 53.5%, 52.89% 58.03%, 48.31% 61.84%, 49.18% 64.56%, 49.15% 67.78%, 50.81% 71.77%, 47.7% 76.32%, 53.88% 79.87%, 46.36% 84.82%, 52.16% 89.33%, 49.47% 94.89%, 55.07% 98.4%, 50.5% 100%, 0% 100%)"}}>
+<section id="hero-name" className={"tc-words " + v.wordsCls} style={{"position": "absolute", "left": "50%", "translate": "-50% 0", "width": v.fw ? v.fw + "px" : "100%", "top": "110px", "overflow": "hidden", "pointerEvents": "none"}}>
 <h1 style={{"margin": "0"}} aria-label="Abhinav">
 <span className="tc-line tc-l1" aria-hidden="true"><span style={{"animationDelay": "1.05s"}}>{v.c0}</span><span style={{"animationDelay": "1.23s"}}>{v.c1}</span><span style={{"animationDelay": "1.41s"}}>{v.c2}</span><span style={{"animationDelay": "1.59s"}}>{v.c3}</span></span>
 <span className="tc-line tc-l2" aria-hidden="true"><span className="tc-n" style={{"animationDelay": "1.8s"}}>{v.c4}</span><span className="tc-a2" style={{"animationDelay": "1.89s"}}>{v.c5}</span><span className="tc-av" style={{"animationDelay": "1.98s"}}>{v.c6}</span></span>
 </h1>
 </section>
+</div></div>
+<div className="tc-half tc-hr" aria-hidden="true"><div style={{"position": "absolute", "inset": "0", "background": "radial-gradient(ellipse 50% 60% at 45% 30%, #1E3550 0%, #121C28 45%, #0B0C0E 80%)", "clipPath": "polygon(46.87% 0.0%, 52.97% 3.03%, 48.23% 5.78%, 49.17% 9.56%, 45.04% 13.84%, 49.25% 17.86%, 47.52% 20.67%, 49.59% 26.07%, 48.82% 29.35%, 52.49% 35.16%, 51.05% 39.05%, 54.29% 41.72%, 45.72% 45.23%, 50.77% 48.14%, 45.96% 53.5%, 52.89% 58.03%, 48.31% 61.84%, 49.18% 64.56%, 49.15% 67.78%, 50.81% 71.77%, 47.7% 76.32%, 53.88% 79.87%, 46.36% 84.82%, 52.16% 89.33%, 49.47% 94.89%, 55.07% 98.4%, 50.5% 100%, 100% 100%, 100% 0%)"}}>
+<section className="tc-words" aria-hidden="true" style={{"position": "absolute", "left": "50%", "translate": "-50% 0", "width": v.fw ? v.fw + "px" : "100%", "top": "110px", "overflow": "hidden", "pointerEvents": "none"}}>
+<div style={{"margin": "0"}}>
+<span className="tc-line tc-l1" aria-hidden="true"><span style={{"animationDelay": "1.05s"}}>{v.c0}</span><span style={{"animationDelay": "1.23s"}}>{v.c1}</span><span style={{"animationDelay": "1.41s"}}>{v.c2}</span><span style={{"animationDelay": "1.59s"}}>{v.c3}</span></span>
+<span className="tc-line tc-l2" aria-hidden="true"><span className="tc-n" style={{"animationDelay": "1.8s"}}>{v.c4}</span><span className="tc-a2" style={{"animationDelay": "1.89s"}}>{v.c5}</span><span className="tc-av" style={{"animationDelay": "1.98s"}}>{v.c6}</span></span>
+</div>
+</section>
+</div></div>
+<svg className="tc-crack" aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style={{"position": "absolute", "inset": "0", "width": "100%", "height": "100%"}}><polyline points="46.87,0.0 52.97,3.03 48.23,5.78 49.17,9.56 45.04,13.84 49.25,17.86 47.52,20.67 49.59,26.07 48.82,29.35 52.49,35.16 51.05,39.05 54.29,41.72 45.72,45.23 50.77,48.14 45.96,53.5 52.89,58.03 48.31,61.84 49.18,64.56 49.15,67.78 50.81,71.77 47.7,76.32 53.88,79.87 46.36,84.82 52.16,89.33 49.47,94.89 55.07,98.4 50.5,100" pathLength="100" fill="none" stroke="#DCEBF7" strokeWidth="2" vectorEffect="non-scaling-stroke" /></svg>
+</div>
 
 
-<img className="tc-photo tc-cut" ref={v.setImg} onLoad={v.onImg} src="/images/summit-cut.webp" alt="Abhinav Kumar standing on a rock above the mountains" style={{"opacity": String(v.photoOp ?? ""), "transition": "opacity 1.4s ease .9s", "zIndex": "3", "position": "absolute", "top": "0", "bottom": "0", "left": "50%", "translate": "-50% 0", "width": v.bgW ? v.bgW + "px" : "100%", "height": "100%", "maxWidth": "none", "objectFit": "cover", "objectPosition": "50% 34%", "display": "block", "pointerEvents": "none"}} />
+<img className="tc-photo tc-cut" ref={v.setImg} onLoad={v.onImg} src="/images/summit-cut.webp" alt="Abhinav Kumar standing on a rock above the mountains" style={{"opacity": String(v.photoOp ?? ""), "transition": "opacity .6s ease", "zIndex": "3", "position": "absolute", "top": "0", "bottom": "0", "left": "50%", "translate": "-50% 0", "width": v.bgW ? v.bgW + "px" : "100%", "height": "100%", "maxWidth": "none", "objectFit": "cover", "objectPosition": "50% 34%", "display": "block", "pointerEvents": "none"}} />
 
 <div className="kf-foot" style={{"position": "absolute", "zIndex": "5", "left": "90px", "right": "90px", "bottom": "40px", "display": "flex", "justifyContent": "space-between", "alignItems": "center", "paddingTop": "18px", "borderTop": "1px solid rgba(140, 200, 255, 0.14)", "fontFamily": "Inter, system-ui, sans-serif", "fontSize": "14px", "color": "#7F8B97"}}>
 <span>Abhinav Kumar</span>
 <a href="mailto:kumarabhinav6649@gmail.com" style={{"color": "#9AA6B2", "textDecoration": "none"}}>↗ kumarabhinav6649@gmail.com</a>
 </div>
 
-<div className="h1-cta" style={{"position": "absolute", "zIndex": "5", "left": "50%", "bottom": "120px", "translate": "-50% 0", "display": "flex", "gap": "14px", "opacity": String(v.ctaOp ?? ""), "pointerEvents": v.ctaOp ? "auto" : "none", "transition": "opacity 0.8s ease 2s"}}>
+<div className="h1-cta" style={{"position": "absolute", "zIndex": "5", "left": "50%", "bottom": "120px", "translate": "-50% 0", "display": "flex", "gap": "14px", "opacity": String(v.ctaOp ?? ""), "pointerEvents": v.ctaOp ? "auto" : "none", "transition": "opacity 0.8s ease 1.9s"}}>
 <a className="h1-btn h1-pri" href="#projects">View projects<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" /></svg></a>
 <a className="h1-btn h1-sec" href="/Abhinav_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
 </div>

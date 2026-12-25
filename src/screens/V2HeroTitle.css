@@ -41,3 +41,14 @@ a{color:#F2F5F7}a:hover{color:#BFE3F5}
 @media (max-width:700px){.mu-btn{top:16px;right:16px;padding:0 6px}.mu-txt{display:none}}
 .tc-l2 .tc-a2{margin-left:.36em}
 .tc-words{transition:opacity .9s ease}.tc-words.tc-gone{opacity:0}
+
+.tc-half{position:absolute;inset:0;transition:transform 1.4s cubic-bezier(.7,0,.2,1) .55s;will-change:transform}
+.tc-hl{transform-origin:0 100%}.tc-hr{transform-origin:100% 100%}
+.tc-open .tc-half{filter:drop-shadow(0 0 18px rgba(0,0,0,.55))}
+.tc-open .tc-hl{transform:translateX(-64%) rotate(-4deg)}
+.tc-open .tc-hr{transform:translateX(64%) rotate(4deg)}
+.tc-crack{opacity:0}
+.tc-open .tc-crack{animation:tcCrack 1s ease both}
+@keyframes tcCrack{0%{opacity:0}20%{opacity:1}55%{opacity:1}100%{opacity:0}}
+.tc-tear.tc-open{visibility:hidden;transition:visibility 0s 2.2s}
+@media (prefers-reduced-motion: reduce){.tc-half,.tc-tear.tc-open{transition:none!important}.tc-open .tc-crack{animation:none!important}}

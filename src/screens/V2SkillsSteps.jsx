@@ -2,12 +2,19 @@ import React from 'react';
 import './V2SkillsSteps.css';
 
 class V2SkillsSteps extends React.Component {
-renderVals() { return {}; }
+constructor(props) { super(props); this.state = { inView: false }; this.setRoot = (el) => { this.root = el; }; }
+componentDidMount() {
+  if (!this.root || typeof IntersectionObserver === 'undefined') { this.setState({ inView: true }); return; }
+  this.io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this.setState({ inView: true }); this.io.disconnect(); } }, { threshold: 0.2 });
+  this.io.observe(this.root);
+}
+componentWillUnmount() { if (this.io) this.io.disconnect(); }
+renderVals() { return { inCls: this.state.inView ? 'st-in' : '', setRoot: this.setRoot }; }
 render() {
 const v = this.renderVals() || {};
 return (
 <>
-<section id="skills-steps" aria-labelledby="st-h" style={{"position": "relative", "overflow": "hidden", "background": "radial-gradient(ellipse 45% 50% at 30% 62%, #F6F4EF 0%, #F6F4EF 55%, #F6F4EF 85%)", "color": "#1C1B19", "fontFamily": "Inter, system-ui, sans-serif"}}>
+<section id="skills-steps" ref={v.setRoot} className={v.inCls} aria-labelledby="st-h" style={{"position": "relative", "overflow": "hidden", "background": "radial-gradient(ellipse 45% 50% at 30% 62%, #F6F4EF 0%, #F6F4EF 55%, #F6F4EF 85%)", "color": "#1C1B19", "fontFamily": "Inter, system-ui, sans-serif"}}>
 <div className="st-stage">
 
 <div className="st-copy" style={{"position": "absolute", "right": "130px", "top": "150px", "width": "470px"}}>
@@ -21,20 +28,20 @@ return (
 <span className="st-block st-top" style={{"left": "370px"}}>SKILLS</span>
 </li>
 <li className="st-row" style={{"top": "402px"}}>
-<span className="st-block" style={{"left": "330px", "animationDelay": "0.89s"}}>GROWTH</span>
-<span className="st-cap" style={{"left": "678px", "animationDelay": "1.14s"}}><b>05</b>Full Stack Engineer Intern, Cognisphere</span>
+<span className="st-block" style={{"left": "330px", "animationDelay": "2.1s"}}>GROWTH</span>
+<span className="st-cap" style={{"left": "678px", "animationDelay": "2.4s"}}><b>05</b>Full Stack Engineer Intern, Cognisphere</span>
 </li><li className="st-row" style={{"top": "480px"}}>
-<span className="st-block" style={{"left": "290px", "animationDelay": "0.73s"}}>EXPERIENCE</span>
-<span className="st-cap" style={{"left": "638px", "animationDelay": "0.98s"}}><b>04</b>Backend Intern → SDE Trainee, Atavishaala</span>
+<span className="st-block" style={{"left": "290px", "animationDelay": "1.65s"}}>EXPERIENCE</span>
+<span className="st-cap" style={{"left": "638px", "animationDelay": "1.95s"}}><b>04</b>Backend Intern → SDE Trainee, Atavishaala</span>
 </li><li className="st-row" style={{"top": "558px"}}>
-<span className="st-block" style={{"left": "250px", "animationDelay": "0.57s"}}>PROJECTS</span>
-<span className="st-cap" style={{"left": "598px", "animationDelay": "0.82s"}}><b>03</b>HireStack AI · Smart Pothole Detection</span>
+<span className="st-block" style={{"left": "250px", "animationDelay": "1.2s"}}>PROJECTS</span>
+<span className="st-cap" style={{"left": "598px", "animationDelay": "1.5s"}}><b>03</b>HireStack AI · Smart Pothole Detection</span>
 </li><li className="st-row" style={{"top": "636px"}}>
-<span className="st-block" style={{"left": "210px", "animationDelay": "0.41s"}}>PRACTICE</span>
-<span className="st-cap" style={{"left": "558px", "animationDelay": "0.66s"}}><b>02</b>100+ DSA problems solved on LeetCode</span>
+<span className="st-block" style={{"left": "210px", "animationDelay": "0.75s"}}>PRACTICE</span>
+<span className="st-cap" style={{"left": "558px", "animationDelay": "1.05s"}}><b>02</b>100+ DSA problems solved on LeetCode</span>
 </li><li className="st-row" style={{"top": "714px"}}>
-<span className="st-block" style={{"left": "170px", "animationDelay": "0.25s"}}>LEARNING</span>
-<span className="st-cap" style={{"left": "518px", "animationDelay": "0.50s"}}><b>01</b>B.Tech CSE · JUET Guna, class of 2027</span>
+<span className="st-block" style={{"left": "170px", "animationDelay": "0.3s"}}>LEARNING</span>
+<span className="st-cap" style={{"left": "518px", "animationDelay": "0.6s"}}><b>01</b>B.Tech CSE · JUET Guna, class of 2027</span>
 </li>
 </ol>
 

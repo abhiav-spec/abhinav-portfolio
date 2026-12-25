@@ -33,7 +33,7 @@ if (el && el.getBoundingClientRect().top <= vh2 * 0.4) active = id;
 const pj = document.getElementById('projects');
 let proj = false;
 let pdark = false;
-if (pj) { const pr = pj.getBoundingClientRect(); proj = pr.top <= 1 && pr.bottom >= vh2 * 0.6; pdark = window.innerWidth > 1000 && -pr.top / vh2 > 1.0; }
+if (pj) { const pr = pj.getBoundingClientRect(); proj = window.innerWidth > 1000 && pr.top <= 1 && pr.bottom >= vh2 * 0.6; pdark = window.innerWidth > 1000 && -pr.top / vh2 > 1.0; }
 // past the dark hero, the sections are cream, so the nav turns cream too
 const hm = document.getElementById('home');
 const light = !!hm && hm.getBoundingClientRect().bottom <= 72;
@@ -60,7 +60,9 @@ openGallery: () => { document.documentElement.classList.add('gal-open'); window.
 toggleMenu: () => this.setState({ menu: !menu }),
 closeMenu: () => this.setState({ menu: false }),
 menuLabel: menu ? 'Close menu' : 'Open menu',
-menuOpen: menu ? 'true' : 'false'
+menuOpen: menu ? 'true' : 'false',
+railTone: this.state.light ? 'nv-rail-light' : '',
+rail: [['home', 'Home'], ['work', 'Work'], ['experience', 'Experience'], ['skills', 'Skills'], ['contact', 'Contact']].map(([id, label]) => ({ id, label, on: (cur || 'home') === id }))
 };
 }
 render() {
@@ -93,6 +95,12 @@ return (
 <button type="button" className="nv-drop-b" onClick={v.openGallery}>Gallery</button>
 <a href="/Abhinav_Kumar_Resume.pdf" target="_blank" rel="noopener noreferrer">Resume ↗</a>
 </div>
+</nav>
+{/* phone and tablet: section dots on the right edge, the current one named */}
+<nav className={`nv-rail ${v.railTone}`} aria-label="Sections">
+{v.rail.map((r) => (
+<a key={r.id} href={'#' + r.id} className={r.on ? 'nv-rd nv-rd-on' : 'nv-rd'} aria-current={r.on ? 'true' : undefined} aria-label={r.label}><i></i><span>{r.label}</span></a>
+))}
 </nav>
 </>
 );

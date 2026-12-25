@@ -6,3 +6,16 @@ a{color:#C9D3DD}a:hover{color:#8CC8FF}
 @media (max-width:700px){.sp-frame{height:1140px!important}.sp-photo{height:420px!important;top:340px!important}.sp-floor{top:700px!important;width:90%!important}.sp-name{top:240px!important}.sp-l2{top:200px!important;font-size:10.5px!important;letter-spacing:.32em!important;padding-left:.32em!important}.sp-l1{top:100px!important;font-size:12px!important;letter-spacing:.42em!important;padding-left:.42em!important}.sp-open{top:742px!important;font-size:15px!important;letter-spacing:.5em!important;padding-left:.5em!important}.sp-cr{top:800px!important;padding:0 18px!important}.sp-cr p{font-size:14px!important}}
 .kf-foot a:hover{color:#8CC8FF!important}
 @media (max-width:700px){.kf-foot{left:20px!important;right:20px!important;bottom:24px!important;font-size:12px!important;gap:12px;flex-wrap:wrap}}
+/* phone: one clean column. Name above the photo, credits flow below, footer after them */
+@media (max-width:700px){
+ .sp-frame{height:auto!important;min-height:100svh;padding:724px 0 110px;box-sizing:border-box}
+ .sp-l1{top:92px!important}
+ .sp-l2{top:126px!important}
+ #top.sp-name{top:162px!important;padding:0!important}
+ .sp-photo{top:255px!important;height:370px!important}
+ .sp-floor{top:623px!important}
+ .sp-open{top:660px!important}
+ .sp-cr{position:relative!important;top:auto!important;gap:7px!important}
+ .sp-cr p{font-size:13px!important;line-height:1.5}
+ .sp-links{gap:18px!important;font-size:13px!important}
+}

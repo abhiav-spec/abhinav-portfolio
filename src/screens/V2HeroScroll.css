@@ -26,3 +26,17 @@ body{margin:0;background:#0B0C0E}
 .hz-skip{margin-top:14px;display:flex;flex-direction:column;align-items:center;gap:4px;border:0;background:none;padding:6px 2px;color:#AEB9C4;font:600 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 .hz-skip:hover{color:#fff}
 .hz-skip:focus-visible{outline:2px solid #8CC8FF;outline-offset:2px;border-radius:4px}
+
+/* phones and tablets: keep the sideways swipe. A tall screen first scrolls up inside itself, then the next screen comes in from the right */
+@media (max-width:1000px){
+ .hz.hz-m{height:var(--rh)!important}
+ .hz.hz-m .hz-pin{position:sticky!important;top:0;height:100svh!important;overflow:hidden!important}
+ .hz.hz-m .hz-track{display:flex!important;height:100%;translate:var(--tx,0%)!important;transition:none!important;will-change:translate}
+ .hz.hz-m[aria-label="Home"] .hz-track{width:300%!important}
+ .hz.hz-m:not([aria-label="Home"]) .hz-track{width:200%!important}
+ .hz.hz-m .hz-slide{flex:none;height:100%!important;overflow:hidden}
+ .hz.hz-m[aria-label="Home"] .hz-slide{width:33.3333%!important}
+ .hz.hz-m:not([aria-label="Home"]) .hz-slide{width:50%!important}
+ .hz.hz-m .hz-fit{scale:1!important;will-change:translate}
+}
+@media (max-width:1000px) and (prefers-reduced-motion: reduce){.hz.hz-m .hz-track{transition:none!important}}

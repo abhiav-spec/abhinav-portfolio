@@ -29,3 +29,5 @@ body{margin:0;background:#0B0C0E}
  .st-side{display:none!important}
  .kf-foot{left:20px!important;right:20px!important;bottom:24px!important;font-size:12px!important;gap:12px;flex-wrap:wrap}
 }
+/* phone: the top block drops in from above instead of flying in from the right */
+@media (max-width:1000px){.st-top{animation-name:stUp!important;animation-delay:1.2s!important}.st-block,.st-cap{animation-duration:.5s}}

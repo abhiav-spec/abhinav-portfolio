@@ -23,7 +23,7 @@ const vh = window.innerHeight || 900, vw = window.innerWidth || 1440;
 const r = this.root.getBoundingClientRect();
 const P = Math.max(0, Math.min(8, -r.top / vh));
 this.xs = this.titleEls.map((el) => (el ? el.offsetLeft : 0));
-this.setState({ P, vw, vh, flat: !!(this.rm && this.rm.matches) });
+this.setState({ P, vw, vh, flat: !!(this.rm && this.rm.matches) || vw <= 1000 });
 });
 };
 this.onRM = () => this.onScroll();

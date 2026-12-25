@@ -20,7 +20,7 @@ body{margin:0;background:#0B0C0E}
 @media (prefers-reduced-motion: reduce){.orb-ring,.orb-tile,.orb-core,.orb-bars i,.wt-a{animation:none!important}}
 @media (max-width:1000px){
  .wt-stage{width:auto;height:auto;padding:100px 24px 60px}
- .wt-copy{position:static!important;max-width:520px}
+ .wt-copy{position:static!important;max-width:520px;width:auto!important}
  .wt-side{display:none!important}
  .orb-box{position:relative;height:620px;margin-top:20px;overflow:hidden}
  .orb-wrap{left:50%;top:50%;scale:.76}

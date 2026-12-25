@@ -18,3 +18,6 @@ body{margin:0;background:#0B0C0E}
 @media (max-width:1000px){.mp-stage{width:auto;height:auto;padding:100px 24px 130px}.mp-wave,.mp-node{display:none}.mp-head{position:static!important;margin-bottom:48px}.mp-head h2{font-size:42px!important}.mp-step{position:relative!important;left:auto!important;top:auto!important;width:auto;margin:0 0 44px;padding-left:20px;border-left:2px solid rgba(28,27,25,.35)}.mp-ghost{font-size:100px;top:-20px}}
 
 @media (max-width:700px){.kf-foot{left:20px!important;right:20px!important;bottom:24px!important;font-size:12px!important;gap:12px;flex-wrap:wrap}}
+
+/* phone: steps are stacked, so bring them in quickly one after another */
+@media (max-width:1000px){.mp-head{animation-delay:0s!important}.mp-step:nth-of-type(5){animation-delay:.2s!important}.mp-step:nth-of-type(6){animation-delay:.4s!important}.mp-step:nth-of-type(7){animation-delay:.6s!important}.mp-step:nth-of-type(8){animation-delay:.8s!important}}

@@ -1,6 +1,7 @@
 body{margin:0;background:#0B0C0E}
 .sk-stage{position:relative;width:1440px;height:max(900px,100vh);margin:0 auto}
-.sk-map{position:absolute;left:0;top:0;width:1440px;height:900px}
+.sk-map{position:absolute;left:0;top:60px;width:1440px;height:900px}
+@media (max-height:920px) and (min-width:1001px){.sk-map{top:28px}}
 .sk-arrow{fill:none;stroke:#3F3D39;stroke-opacity:.75;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:400;stroke-dashoffset:0;animation:skDraw .7s ease both}
 .sk-head{fill:none;stroke:#3F3D39;stroke-opacity:.75;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;animation:skFade .3s ease both}
 .sk-list{list-style:none;margin:0;padding:0}
@@ -18,6 +19,9 @@ body{margin:0;background:#0B0C0E}
 @keyframes skDraw{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
 @keyframes skFade{from{opacity:0}to{opacity:1}}
 @keyframes skPop{from{opacity:0;scale:.6}to{opacity:1;scale:1}}
+/* wait until the screen is in view, then play */
+.sk-arrow,.sk-head,.sk-node,.sk-core{animation-play-state:paused}
+.sk-in .sk-arrow,.sk-in .sk-head,.sk-in .sk-node,.sk-in .sk-core{animation-play-state:running}
 @media (prefers-reduced-motion: reduce){.sk-arrow,.sk-head,.sk-node,.sk-core{animation:none!important}.sk-ico{transition:none}}
 @media (max-width:1000px){
  .sk-stage{width:auto;height:auto;padding:90px 22px 130px}

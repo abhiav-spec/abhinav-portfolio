@@ -2,12 +2,19 @@ import React from 'react';
 import './V2SkillsMap.css';
 
 class V2SkillsMap extends React.Component {
-renderVals() { return {}; }
+constructor(props) { super(props); this.state = { inView: false }; this.setRoot = (el) => { this.root = el; }; }
+componentDidMount() {
+  if (!this.root || typeof IntersectionObserver === 'undefined') { this.setState({ inView: true }); return; }
+  this.io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { this.setState({ inView: true }); this.io.disconnect(); } }, { threshold: 0.2 });
+  this.io.observe(this.root);
+}
+componentWillUnmount() { if (this.io) this.io.disconnect(); }
+renderVals() { return { inCls: this.state.inView ? 'sk-in' : '', setRoot: this.setRoot }; }
 render() {
 const v = this.renderVals() || {};
 return (
 <>
-<section id="skills" aria-labelledby="sk-h" style={{"position": "relative", "overflow": "hidden", "background": "radial-gradient(ellipse 40% 40% at 50% 48%, #F6F4EF 0%, #F6F4EF 55%, #F6F4EF 85%)", "color": "#1C1B19", "fontFamily": "Inter, system-ui, sans-serif"}}>
+<section id="skills" ref={v.setRoot} className={v.inCls} aria-labelledby="sk-h" style={{"position": "relative", "overflow": "hidden", "background": "radial-gradient(ellipse 40% 40% at 50% 48%, #F6F4EF 0%, #F6F4EF 55%, #F6F4EF 85%)", "color": "#1C1B19", "fontFamily": "Inter, system-ui, sans-serif"}}>
 <div className="sk-stage">
 <div className="sk-map">
 <svg width="0" height="0" style={{"position": "absolute"}} aria-hidden="true"><filter id="skRough" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" /><feDisplacementMap in="SourceGraphic" scale="2.6" /></filter></svg>

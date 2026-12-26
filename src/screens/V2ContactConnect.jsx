@@ -21,7 +21,6 @@ return (
 <li><a className="lc-row" href="https://github.com/abhiav-spec" target="_blank" rel="noopener noreferrer"><span>GitHub</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 19c-4 1.3-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.3 4.3 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.3 4.3 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg></a></li>
 <li><a className="lc-row" href="/Abhinav_Kumar_Resume.pdf" download={true}><span>Download Resume</span><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 17.5H6a4 4 0 0 1-.6-7.95A6 6 0 0 1 17 8.5a4.5 4.5 0 0 1 1 8.9" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" /><path d="M12 11v9M8.8 17l3.2 3.2 3.2-3.2" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" /></svg></a></li>
 </ul>
-<p className="lc-note"><span className="lc-dot" aria-hidden="true"></span>Open to internships now and full-time roles from 2027.</p>
 </section>
 <footer className="lc-band">
 <span className="lc-word" aria-hidden="true">KUMAR</span>
